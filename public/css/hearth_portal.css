@@ -1,0 +1,1033 @@
+/* ==========================================================================
+   Shadow and Rune Studios, LLC — Public Portal & Hearth Dispatch Stylesheet
+   Aesthetic: Dark Gothic / High-Contrast Chiaroscuro / Celtic Acoustic Sanctuary
+   ========================================================================== */
+
+:root {
+  /* Primary Brand & Visual System Palette */
+  --obsidian-black: #000000;
+  --rune-silver: #E0E1DD;
+  --rune-silver-muted: #9D9F9A;
+  --rune-silver-dim: #666864;
+  --acoustic-bronze: #CD7F32;
+  --acoustic-bronze-soft: rgba(205, 127, 50, 0.28);
+  --acoustic-bronze-faint: rgba(205, 127, 50, 0.12);
+  --astral-violet: #5B3E7A;
+  --astral-violet-soft: rgba(91, 62, 122, 0.32);
+  --mykora-verdigris: #3E6B5C;
+  --mykora-verdigris-soft: rgba(62, 107, 92, 0.3);
+
+  /* Studio Contract Supporting Architecture Tokens */
+  --noir-deep: #0D0D0D;
+  --noir-elevated: #0A0A0A;
+  --siren-silk: #0F1A24;
+  --star-sapphire: #7B2CBF;
+  --emerald-pulse: #10B981;
+  --blood-moon: #8B0000;
+
+  /* Structural Borders */
+  --border-hairline: rgba(224, 225, 221, 0.16);
+  --border-strong: rgba(205, 127, 50, 0.52);
+
+  /* Typography */
+  --font-display: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
+  --font-heading: 'Cinzel', Georgia, serif;
+  --font-body: 'Cormorant Garamond', Georgia, serif;
+
+  /* Layout Rhythm */
+  --max-width: 1120px;
+  --measure: 68ch;
+  --transition-fast: 220ms ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--obsidian-black);
+  color: var(--rune-silver);
+}
+
+body {
+  background-color: var(--obsidian-black);
+  background-image:
+    radial-gradient(ellipse 70% 42% at 50% 0%, rgba(91, 62, 122, 0.16) 0%, transparent 65%),
+    radial-gradient(ellipse 45% 35% at 88% 82%, rgba(62, 107, 92, 0.1) 0%, transparent 65%);
+  color: var(--rune-silver);
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  line-height: 1.72;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Skip Link for Keyboard Accessibility */
+.skip_link {
+  position: absolute;
+  top: -120px;
+  left: 1rem;
+  z-index: 200;
+  background: var(--obsidian-black);
+  color: var(--rune-silver);
+  border: 1px solid var(--acoustic-bronze);
+  padding: 0.6rem 1.1rem;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.skip_link:focus {
+  top: 1rem;
+}
+
+/* Focus Visibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--acoustic-bronze);
+  outline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--acoustic-bronze);
+  text-decoration: none;
+  transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--rune-silver);
+}
+
+/* Layout Containers */
+.site_container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ==========================================================================
+   Site Header & Navigation
+   ========================================================================== */
+.site_header {
+  border-bottom: 1px solid var(--border-hairline);
+  background: rgba(0, 0, 0, 0.94);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.header_inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  padding: 1.15rem 1.5rem;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.brand_anchor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: var(--rune-silver);
+  text-decoration: none;
+}
+
+.brand_anchor:hover {
+  color: var(--acoustic-bronze);
+}
+
+.brand_lockup_img {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+}
+
+.brand_monogram_box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--acoustic-bronze);
+  background: var(--noir-deep);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  color: var(--rune-silver);
+  flex-shrink: 0;
+}
+
+.brand_wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand_wordmark_main {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rune-silver);
+}
+
+.brand_wordmark_sub {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  color: var(--rune-silver-muted);
+}
+
+.site_nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 1.5rem;
+}
+
+.nav_link {
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rune-silver-muted);
+  padding: 0.35rem 0;
+  border-bottom: 1px solid transparent;
+}
+
+.nav_link:hover,
+.nav_link.is_active {
+  color: var(--rune-silver);
+  border-bottom-color: var(--acoustic-bronze);
+}
+
+.nav_link_dispatch {
+  color: var(--acoustic-bronze);
+}
+
+/* ==========================================================================
+   Editorial Rules & Section Scaffolding
+   ========================================================================== */
+.section_block {
+  padding: 5.25rem 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.section_block_tight {
+  padding: 4rem 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.eyebrow_label {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--acoustic-bronze);
+  margin-bottom: 1rem;
+}
+
+.eyebrow_violet {
+  color: #A78BC7;
+}
+
+.eyebrow_verdigris {
+  color: #77B09E;
+}
+
+.section_heading {
+  font-family: var(--font-heading);
+  font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rune-silver);
+  line-height: 1.25;
+  margin-bottom: 1rem;
+}
+
+.section_lead {
+  font-size: 1.3rem;
+  color: var(--rune-silver-muted);
+  max-width: var(--measure);
+  font-style: italic;
+}
+
+.bronze_rule {
+  width: 72px;
+  height: 1px;
+  background: var(--acoustic-bronze);
+  border: 0;
+  margin: 1.75rem 0;
+}
+
+.bronze_rule_centered {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ==========================================================================
+   Buttons (Sharp Boxy Chiaroscuro Geometry)
+   ========================================================================== */
+.action_row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.btn_sanctuary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.88rem 1.75rem;
+  border: 1px solid var(--acoustic-bronze);
+  background: transparent;
+  color: var(--rune-silver);
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 0;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn_sanctuary:hover {
+  background: var(--acoustic-bronze);
+  color: var(--obsidian-black);
+}
+
+.btn_sanctuary_primary {
+  background: var(--acoustic-bronze);
+  color: var(--obsidian-black);
+  border-color: var(--acoustic-bronze);
+}
+
+.btn_sanctuary_primary:hover {
+  background: var(--rune-silver);
+  border-color: var(--rune-silver);
+  color: var(--obsidian-black);
+}
+
+.btn_sanctuary_ghost {
+  border-color: var(--border-hairline);
+  color: var(--rune-silver-muted);
+}
+
+.btn_sanctuary_ghost:hover {
+  border-color: var(--rune-silver);
+  background: rgba(224, 225, 221, 0.08);
+  color: var(--rune-silver);
+}
+
+/* ==========================================================================
+   Hero Section — Single-First Music & Sound Identity
+   ========================================================================== */
+.hero_section {
+  padding: 5.5rem 0 5rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.hero_grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.85fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.hero_title {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 5vw, 3.6rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  color: var(--rune-silver);
+  margin-bottom: 1.25rem;
+}
+
+.hero_subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  font-style: italic;
+  color: var(--rune-silver-muted);
+  max-width: 54ch;
+  margin-bottom: 1.5rem;
+}
+
+.hero_body {
+  font-size: 1.22rem;
+  color: var(--rune-silver);
+  max-width: 56ch;
+}
+
+.hero_contact_line {
+  margin-top: 1.75rem;
+  font-size: 1.05rem;
+  color: var(--rune-silver-muted);
+}
+
+.hero_contact_line a {
+  border-bottom: 1px solid var(--acoustic-bronze-soft);
+  padding-bottom: 0.1rem;
+}
+
+/* Lead Release Architectural Frame */
+.release_dossier {
+  background: var(--noir-deep);
+  border: 1px solid var(--border-strong);
+  padding: 2.25rem;
+  position: relative;
+}
+
+.release_dossier::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--border-hairline);
+  pointer-events: none;
+}
+
+.dossier_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border-hairline);
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.dossier_tag {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--acoustic-bronze);
+}
+
+.dossier_status {
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #77B09E;
+}
+
+.release_item + .release_item {
+  margin-top: 1.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.release_name {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 400;
+  color: var(--rune-silver);
+  letter-spacing: 0.06em;
+  margin-bottom: 0.35rem;
+}
+
+.release_meta {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #A78BC7;
+  margin-bottom: 0.75rem;
+}
+
+.release_desc {
+  font-size: 1.12rem;
+  color: var(--rune-silver-muted);
+  line-height: 1.65;
+}
+
+/* ==========================================================================
+   Sonic Identity Pillars (3-Column Boxy Strip)
+   ========================================================================== */
+.pillars_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--border-hairline);
+  border-left: 1px solid var(--border-hairline);
+  margin-top: 3rem;
+}
+
+.pillar_cell {
+  padding: 2rem 1.75rem;
+  border-right: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--noir-elevated);
+}
+
+.pillar_index {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: var(--acoustic-bronze);
+  margin-bottom: 0.65rem;
+}
+
+.pillar_title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rune-silver);
+  margin-bottom: 0.75rem;
+}
+
+.pillar_text {
+  font-size: 1.1rem;
+  color: var(--rune-silver-muted);
+  line-height: 1.65;
+}
+
+/* ==========================================================================
+   Preview Panels — The Negative & Blood Moon Circle
+   ========================================================================== */
+.preview_grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.25rem;
+  margin-top: 2.75rem;
+}
+
+.preview_panel {
+  background: var(--noir-deep);
+  border: 1px solid var(--border-hairline);
+  padding: 2.75rem 2.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  transition: border-color var(--transition-fast);
+}
+
+.preview_panel:hover {
+  border-color: var(--border-strong);
+}
+
+.preview_panel_violet {
+  border-top: 2px solid var(--astral-violet);
+}
+
+.preview_panel_verdigris {
+  border-top: 2px solid var(--mykora-verdigris);
+}
+
+.panel_title {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--rune-silver);
+  margin-bottom: 0.9rem;
+}
+
+.panel_body {
+  font-size: 1.18rem;
+  color: var(--rune-silver-muted);
+  margin-bottom: 1.5rem;
+}
+
+.panel_notes {
+  list-style: none;
+  border-top: 1px solid var(--border-hairline);
+  padding-top: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.panel_notes li {
+  font-size: 1.08rem;
+  color: var(--rune-silver);
+  padding: 0.32rem 0;
+  padding-left: 1.15rem;
+  position: relative;
+}
+
+.panel_notes li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--acoustic-bronze);
+}
+
+.panel_footer_links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.text_link_arrow {
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--acoustic-bronze);
+  border-bottom: 1px solid var(--acoustic-bronze-soft);
+  padding-bottom: 0.2rem;
+}
+
+.text_link_arrow:hover {
+  color: var(--rune-silver);
+  border-bottom-color: var(--rune-silver);
+}
+
+/* ==========================================================================
+   Hearth Dispatch Feature Band (Landing Page)
+   ========================================================================== */
+.dispatch_callout {
+  background: linear-gradient(180deg, var(--noir-deep) 0%, #050506 100%);
+  border: 1px solid var(--border-hairline);
+  border-left: 2px solid var(--acoustic-bronze);
+  padding: 2.75rem;
+  display: grid;
+  grid-template-columns: 1.4fr 0.6fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.dispatch_callout_actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  align-items: flex-start;
+}
+
+/* ==========================================================================
+   Hearth Dispatch Signup Form
+   ========================================================================== */
+.hearth_signup_box {
+  background: var(--noir-deep);
+  border: 1px solid var(--border-strong);
+  padding: 3.25rem 2.75rem;
+  max-width: 780px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.hearth_signup_box::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1px solid var(--border-hairline);
+  pointer-events: none;
+}
+
+.hearth_signup_header {
+  text-align: center;
+  margin-bottom: 2.25rem;
+}
+
+.hearth_signup_desc {
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--rune-silver-muted);
+  max-width: 54ch;
+  margin: 0 auto;
+}
+
+.hearth_form {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr auto;
+  gap: 0.9rem;
+  align-items: end;
+}
+
+.form_field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form_label {
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rune-silver-muted);
+}
+
+.form_input {
+  width: 100%;
+  background: var(--obsidian-black);
+  border: 1px solid var(--border-hairline);
+  color: var(--rune-silver);
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  padding: 0.82rem 1rem;
+  border-radius: 0;
+  transition: border-color var(--transition-fast);
+}
+
+.form_input::placeholder {
+  color: var(--rune-silver-dim);
+  font-style: italic;
+}
+
+.form_input:focus {
+  outline: none;
+  border-color: var(--acoustic-bronze);
+}
+
+.hearth_honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.form_feedback {
+  margin-top: 1.35rem;
+  padding: 0.9rem 1.15rem;
+  border: 1px solid transparent;
+  font-size: 1.1rem;
+  text-align: center;
+  display: none;
+}
+
+.form_feedback.is_visible {
+  display: block;
+}
+
+.form_feedback.is_success {
+  border-color: var(--mykora-verdigris);
+  background: rgba(62, 107, 92, 0.14);
+  color: var(--rune-silver);
+}
+
+.form_feedback.is_notice {
+  border-color: var(--acoustic-bronze);
+  background: var(--acoustic-bronze-faint);
+  color: var(--rune-silver);
+}
+
+.form_feedback.is_error {
+  border-color: var(--blood-moon);
+  background: rgba(139, 0, 0, 0.22);
+  color: var(--rune-silver);
+}
+
+.hearth_privacy_note {
+  margin-top: 1.4rem;
+  text-align: center;
+  font-size: 1rem;
+  color: var(--rune-silver-dim);
+}
+
+/* ==========================================================================
+   Hearth Dispatch Archive Page (/dispatch/)
+   ========================================================================== */
+.archive_hero {
+  padding: 5rem 0 3.75rem;
+  border-bottom: 1px solid var(--border-hairline);
+  text-align: center;
+}
+
+.archive_hero .section_lead {
+  margin: 0 auto;
+}
+
+.scroll_index_nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1.75rem;
+  margin-top: 2.25rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.scroll_index_link {
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rune-silver-muted);
+}
+
+.scroll_index_link:hover {
+  color: var(--acoustic-bronze);
+}
+
+.dispatch_scroll_list {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.dispatch_scroll {
+  background: var(--noir-deep);
+  border: 1px solid var(--border-hairline);
+  border-top: 2px solid var(--acoustic-bronze);
+  padding: 3.25rem 3rem;
+  position: relative;
+}
+
+.dispatch_scroll::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 1px;
+  background: var(--acoustic-bronze-soft);
+  margin-top: 2.25rem;
+}
+
+.scroll_meta_bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  padding-bottom: 1.1rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.scroll_issue_badge {
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--acoustic-bronze);
+}
+
+.scroll_meta_details {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rune-silver-muted);
+}
+
+.scroll_title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.15rem);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: var(--rune-silver);
+  line-height: 1.25;
+  margin-bottom: 0.65rem;
+}
+
+.scroll_byline {
+  font-style: italic;
+  font-size: 1.12rem;
+  color: #A78BC7;
+  margin-bottom: 2rem;
+}
+
+.scroll_body p {
+  font-size: 1.25rem;
+  line-height: 1.82;
+  color: var(--rune-silver);
+  margin-bottom: 1.35rem;
+  max-width: var(--measure);
+}
+
+.scroll_body p:last-child {
+  margin-bottom: 0;
+}
+
+.scroll_placeholder_slot {
+  border: 1px dashed rgba(205, 127, 50, 0.42);
+  background: rgba(0, 0, 0, 0.55);
+  padding: 1.5rem 1.75rem;
+  margin-top: 1.5rem;
+}
+
+.scroll_placeholder_label {
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #77B09E;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.scroll_placeholder_slot p {
+  color: var(--rune-silver-muted);
+  font-style: italic;
+  font-size: 1.12rem;
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Site Footer
+   ========================================================================== */
+.site_footer {
+  margin-top: auto;
+  border-top: 1px solid var(--border-hairline);
+  background: #040405;
+  padding: 3.75rem 0 3.25rem;
+}
+
+.footer_inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+}
+
+.footer_monogram_img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+
+.footer_monogram_mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--acoustic-bronze);
+  background: var(--obsidian-black);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  color: var(--rune-silver);
+}
+
+.footer_sacred_line {
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--rune-silver-muted);
+}
+
+.footer_nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1.85rem;
+}
+
+.footer_nav a {
+  font-family: var(--font-heading);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rune-silver-muted);
+}
+
+.footer_nav a:hover {
+  color: var(--acoustic-bronze);
+}
+
+.footer_legal {
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rune-silver-dim);
+  line-height: 1.75;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 960px) {
+  .hero_grid,
+  .preview_grid,
+  .dispatch_callout {
+    grid-template-columns: 1fr;
+  }
+
+  .pillars_grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hearth_form {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 1.15rem;
+  }
+
+  .header_inner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem 1.25rem;
+  }
+
+  .site_nav {
+    gap: 0.45rem 1.1rem;
+  }
+
+  .hero_section {
+    padding: 3.75rem 0 3.5rem;
+  }
+
+  .section_block {
+    padding: 3.75rem 0;
+  }
+
+  .release_dossier,
+  .preview_panel,
+  .dispatch_callout,
+  .hearth_signup_box,
+  .dispatch_scroll {
+    padding: 2rem 1.4rem;
+  }
+
+  .btn_sanctuary {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

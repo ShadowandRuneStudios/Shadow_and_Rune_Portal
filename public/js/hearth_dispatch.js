@@ -1,0 +1,249 @@
+/* ==========================================================================
+   Shadow and Rune Studios, LLC — Hearth Dispatch Client Module
+   Cosaint-Bthal Standing-Wave Lock:
+   - Ogham formula-injection stripper (sanitizeInput)
+   - XSS entity encoder (escapeHtml)
+   - Strict email validation & client-side deduplication
+   - Clean provider switch for Hearth_Dispatch_Subscribers (Apps Script)
+     or native HTML form POST (Buttondown / MailerLite)
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  /**
+   * Hearth_Dispatch_Subscribers Google Apps Script webhook endpoint placeholder.
+   * Replace DEPLOYMENT_ID once your Apps Script web app is published.
+   *
+   * To swap to Buttondown or MailerLite later:
+   * 1. Set the <form> `action` attribute to your provider's embed endpoint
+   *    (e.g., https://buttondown.com/api/emails/embed-subscribe/YOUR_SLUG).
+   * 2. Change `data-provider="apps_script"` on the <form> to `data-provider="native_post"`.
+   *    The sanitizer and validator below will still run before native submission.
+   */
+  const HEARTH_DISPATCH_ENDPOINT =
+    'https://script.google.com/macros/s/REPLACE_WITH_HEARTH_DISPATCH_SUBSCRIBERS_DEPLOYMENT_ID/exec';
+
+  const PLACEHOLDER_TOKEN = 'REPLACE_WITH_HEARTH_DISPATCH_SUBSCRIBERS_DEPLOYMENT_ID';
+  const DEDUPE_STORAGE_KEY = 'shadow_and_rune_hearth_dispatch_signals_v1';
+  const EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
+
+  /**
+   * Ogham formula-injection stripper:
+   * Strips leading spreadsheet formula triggers (=, +, -, @), control chars,
+   * and enforces a safe maximum length.
+   */
+  function sanitizeInput(rawValue, maxLength) {
+    const limit = typeof maxLength === 'number' ? maxLength : 160;
+    if (typeof rawValue !== 'string') {
+      return '';
+    }
+    return rawValue
+      .replace(/[\u0000-\u001F\u007F]/g, '')
+      .trim()
+      .replace(/^[=+\-@]+/, '')
+      .trim()
+      .slice(0, limit);
+  }
+
+  /**
+   * XSS HTML escaping filter for any string rendered into feedback nodes.
+   */
+  function escapeHtml(rawValue) {
+    if (typeof rawValue !== 'string') {
+      return '';
+    }
+    return rawValue.replace(/[&<>"'/]/g, function (char) {
+      switch (char) {
+        case '&':
+          return '&amp;';
+        case '<':
+          return '&lt;';
+        case '>':
+          return '&gt;';
+        case '"':
+          return '&quot;';
+        case "'":
+          return '&#39;';
+        case '/':
+          return '&#x2F;';
+        default:
+          return char;
+      }
+    });
+  }
+
+  function loadRecordedSignals() {
+    try {
+      const stored = window.localStorage.getItem(DEDUPE_STORAGE_KEY);
+      if (!stored) {
+        return new Set();
+      }
+      const parsed = JSON.parse(stored);
+      return Array.isArray(parsed) ? new Set(parsed) : new Set();
+    } catch (_err) {
+      return new Set();
+    }
+  }
+
+  function saveRecordedSignal(normalizedEmail) {
+    try {
+      const existing = loadRecordedSignals();
+      existing.add(normalizedEmail);
+      window.localStorage.setItem(DEDUPE_STORAGE_KEY, JSON.stringify(Array.from(existing)));
+    } catch (_err) {
+      // Storage unavailable (private browsing); in-memory deduplication still applies.
+    }
+  }
+
+  const sessionSignals = loadRecordedSignals();
+
+  function setFeedback(feedbackEl, statusClass, safeMessageHtml) {
+    if (!feedbackEl) {
+      return;
+    }
+    feedbackEl.className = 'form_feedback is_visible ' + statusClass;
+    feedbackEl.innerHTML = safeMessageHtml;
+  }
+
+  function bindHearthForm(formEl) {
+    const emailInput = formEl.querySelector('input[name="email"]');
+    const nameInput = formEl.querySelector('input[name="name"]');
+    const honeypotInput = formEl.querySelector('input[name="website_field"]');
+    const submitBtn = formEl.querySelector('button[type="submit"]');
+    const feedbackEl = formEl.parentElement
+      ? formEl.parentElement.querySelector('[data-hearth-feedback]')
+      : null;
+
+    if (!emailInput) {
+      return;
+    }
+
+    formEl.addEventListener('submit', async function (event) {
+      // Quietly ignore bot submissions that fill the hidden honeypot field
+      if (honeypotInput && honeypotInput.value.trim() !== '') {
+        event.preventDefault();
+        return;
+      }
+
+      const cleanedName = nameInput ? sanitizeInput(nameInput.value, 80) : '';
+      const cleanedEmail = sanitizeInput(emailInput.value, 254).toLowerCase();
+
+      if (nameInput) {
+        nameInput.value = cleanedName;
+      }
+      emailInput.value = cleanedEmail;
+
+      if (!cleanedEmail || !EMAIL_REGEX.test(cleanedEmail)) {
+        event.preventDefault();
+        setFeedback(
+          feedbackEl,
+          'is_error',
+          'Please enter a valid email address before sending your signal.'
+        );
+        emailInput.focus();
+        return;
+      }
+
+      const safeEmailDisplay = escapeHtml(cleanedEmail);
+      const safeNameDisplay = escapeHtml(cleanedName);
+
+      // Deduplication check before sending
+      if (sessionSignals.has(cleanedEmail)) {
+        event.preventDefault();
+        setFeedback(
+          feedbackEl,
+          'is_notice',
+          'Signal already recorded for <strong>' +
+            safeEmailDisplay +
+            '</strong>. You are on the Hearth Dispatch list.'
+        );
+        return;
+      }
+
+      // Allow seamless native POST when swapped to Buttondown or MailerLite
+      const providerMode = formEl.getAttribute('data-provider') || 'apps_script';
+      const customAction = (formEl.getAttribute('action') || '').trim();
+      if (providerMode === 'native_post' && customAction !== '') {
+        sessionSignals.add(cleanedEmail);
+        saveRecordedSignal(cleanedEmail);
+        return;
+      }
+
+      event.preventDefault();
+
+      const endpointUrl =
+        customAction !== '' ? customAction : HEARTH_DISPATCH_ENDPOINT;
+
+      // Graceful local/pre-wire state while the Apps Script placeholder is active
+      if (endpointUrl.indexOf(PLACEHOLDER_TOKEN) !== -1) {
+        sessionSignals.add(cleanedEmail);
+        saveRecordedSignal(cleanedEmail);
+        const greeting = safeNameDisplay ? 'Thank you, ' + safeNameDisplay + '. ' : '';
+        setFeedback(
+          feedbackEl,
+          'is_notice',
+          greeting +
+            '<strong>' +
+            safeEmailDisplay +
+            '</strong> has been validated locally. Online dispatch registration is opening shortly — in the meantime, you may write directly to <a href="mailto:nhavaria@shadowandrunestudios.com">nhavaria@shadowandrunestudios.com</a>.'
+        );
+        formEl.reset();
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+      }
+
+      try {
+        const payload = new URLSearchParams();
+        payload.append('email', cleanedEmail);
+        payload.append('name', cleanedName);
+        payload.append('source', sanitizeInput(formEl.getAttribute('data-source') || 'portal', 40));
+
+        const response = await window.fetch(endpointUrl, {
+          method: 'POST',
+          mode: 'cors',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
+          },
+          body: payload.toString()
+        });
+
+        if (!response.ok) {
+          throw new Error('Dispatch endpoint returned status ' + response.status);
+        }
+
+        sessionSignals.add(cleanedEmail);
+        saveRecordedSignal(cleanedEmail);
+
+        const greeting = safeNameDisplay ? 'Welcome, ' + safeNameDisplay + '. ' : '';
+        setFeedback(
+          feedbackEl,
+          'is_success',
+          greeting +
+            'Your signal (<strong>' +
+            safeEmailDisplay +
+            '</strong>) has been received by the Hearth Dispatch.'
+        );
+        formEl.reset();
+      } catch (_error) {
+        setFeedback(
+          feedbackEl,
+          'is_error',
+          'The Hearth Dispatch relay could not be reached just now. Please try again shortly or write to <a href="mailto:nhavaria@shadowandrunestudios.com">nhavaria@shadowandrunestudios.com</a>.'
+        );
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+        }
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const forms = document.querySelectorAll('form[data-hearth-form]');
+    forms.forEach(bindHearthForm);
+  });
+})();
