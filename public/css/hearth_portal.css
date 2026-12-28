@@ -44,10 +44,14 @@
   --font-heading: 'Cinzel', Georgia, serif;
   --font-body: 'Cormorant Garamond', Georgia, serif;
 
-  /* Layout Rhythm */
+  /* Layout Rhythm & Sticky-Nav Sensory Scroll Clearance */
   --max-width: 1120px;
   --measure: 68ch;
   --transition-fast: 220ms ease;
+  --transition-calm: 420ms ease;
+  --sticky-header-height: 62px;
+  --scroll-breathing-room: 28px;
+  --scroll-clearance: calc(var(--sticky-header-height) + var(--scroll-breathing-room));
 }
 
 *,
@@ -60,8 +64,15 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--scroll-clearance);
   background-color: var(--obsidian-black);
   color: var(--rune-silver);
+}
+
+section[id],
+article[id],
+a[id].moon_glass_portal {
+  scroll-margin-top: var(--scroll-clearance);
 }
 
 body {
@@ -292,14 +303,76 @@ a:hover {
 }
 
 /* ==========================================================================
-   Site Header & Navigation
+   Main Studio Banner & Sticky Navigation Menu
    ========================================================================== */
-.site_header {
-  border-bottom: 1px solid var(--border-hairline);
-  background: rgba(0, 0, 0, 0.94);
+.site_banner {
+  background:
+    radial-gradient(ellipse 65% 110% at 50% 0%, rgba(91, 62, 122, 0.2) 0%, transparent 72%),
+    var(--obsidian-black);
+  border-bottom: 1px solid rgba(205, 127, 50, 0.26);
+}
+
+.banner_inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: 1.35rem 1.5rem;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.banner_logo_img {
+  width: 72px;
+  height: 72px;
+}
+
+.banner_wordmark_main {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+}
+
+.banner_wordmark_sub {
+  font-size: 0.98rem;
+}
+
+.banner_sacred_seal {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--rune-silver-muted);
+}
+
+.site_nav_bar {
   position: sticky;
   top: 0;
   z-index: 50;
+  background: var(--obsidian-black);
+  border-bottom: 1px solid rgba(224, 225, 221, 0.2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.9);
+}
+
+.nav_bar_inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0.85rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Shared Subpage Sticky Header (e.g. /dispatch/) */
+.site_header {
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--obsidian-black);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.88);
 }
 
 .header_inner {
@@ -351,7 +424,8 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem 1.5rem;
+  justify-content: center;
+  gap: 0.45rem 1.75rem;
 }
 
 .nav_link {
@@ -567,7 +641,7 @@ a:hover {
    Editorial Rules & Section Scaffolding
    ========================================================================== */
 .section_block {
-  padding: 5.25rem 0;
+  padding: 3.75rem 0 5rem;
   border-bottom: 1px solid var(--border-hairline);
 }
 
@@ -834,8 +908,17 @@ a:hover {
 }
 
 /* ==========================================================================
-   Main Gate & Distinct Realm Moon-Glass Panels
+   The Negative Introduction & Clickable Moon-Glass World / Studio Portals
    ========================================================================== */
+.negative_intro_section {
+  padding: 3.5rem 0 4.5rem;
+}
+
+.negative_intro_section .main_gate_panel {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
 .main_gate_panel {
   margin-top: 2.5rem;
   margin-bottom: 2.25rem;
@@ -875,10 +958,166 @@ a:hover {
   gap: 2rem;
 }
 
+.portal_grid {
+  margin-top: 2.5rem;
+}
+
 .preview_panel {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+}
+
+/* Clickable Moon-Glass Portal Frame (Entire Entryway Wrapped in <a>) */
+.moon_glass_portal {
+  --portal-glow-primary: rgba(91, 62, 122, 0.36);
+  --portal-glow-accent: rgba(91, 62, 122, 0.22);
+  --portal-inner-wash: rgba(91, 62, 122, 0.14);
+  --portal-ornament: rgba(224, 225, 221, 0.68);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--rune-silver);
+  text-decoration: none;
+  cursor: pointer;
+  padding: 3rem 2.35rem 2.35rem;
+  border-radius: 16px;
+  border: 1px solid rgba(224, 225, 221, 0.52);
+  background:
+    radial-gradient(ellipse 84% 52% at 50% 0%, var(--portal-inner-wash) 0%, rgba(0, 0, 0, 0.94) 62%, var(--obsidian-black) 100%),
+    var(--obsidian-black);
+  box-shadow:
+    inset 0 1px 0 rgba(224, 225, 221, 0.24),
+    inset 0 -24px 44px rgba(0, 0, 0, 0.85),
+    0 14px 34px rgba(0, 0, 0, 0.78),
+    0 0 18px rgba(91, 62, 122, 0.12);
+  transition:
+    border-color var(--transition-calm),
+    box-shadow var(--transition-calm),
+    background-color var(--transition-calm);
+}
+
+/* Subtle Acoustic Bronze (#CD7F32) Inner Hairline Bevel */
+.moon_glass_portal::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 10px;
+  border: 1px solid rgba(205, 127, 50, 0.42);
+  box-shadow: inset 0 1px 0 rgba(205, 127, 50, 0.16);
+  pointer-events: none;
+  z-index: 0;
+  transition: border-color var(--transition-calm), box-shadow var(--transition-calm);
+}
+
+/* Subtle Obsidian Moon-Glass Surface Sheen */
+.moon_glass_portal::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: 15px;
+  background: linear-gradient(
+    180deg,
+    rgba(224, 225, 221, 0.05) 0%,
+    rgba(91, 62, 122, 0.04) 24%,
+    transparent 52%
+  );
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity var(--transition-calm);
+  opacity: 0.72;
+}
+
+.moon_glass_portal:hover,
+.moon_glass_portal:focus-visible {
+  color: var(--rune-silver);
+  border-color: var(--rune-silver);
+  box-shadow:
+    inset 0 1px 0 rgba(224, 225, 221, 0.42),
+    inset 0 0 32px var(--portal-glow-accent),
+    0 18px 40px rgba(0, 0, 0, 0.86),
+    0 0 28px var(--portal-glow-primary),
+    0 0 46px var(--portal-glow-accent);
+}
+
+.moon_glass_portal:hover::before,
+.moon_glass_portal:focus-visible::before {
+  border-color: rgba(205, 127, 50, 0.74);
+  box-shadow: inset 0 0 18px rgba(205, 127, 50, 0.14);
+}
+
+.moon_glass_portal:hover::after,
+.moon_glass_portal:focus-visible::after {
+  opacity: 1;
+}
+
+.moon_glass_portal .frame_corner {
+  color: var(--portal-ornament);
+  transition: color var(--transition-calm);
+}
+
+.portal_arch_crest {
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(180px, 68%);
+  height: 24px;
+  color: var(--portal-ornament);
+  transition: color var(--transition-calm);
+}
+
+.moon_glass_portal:hover .portal_arch_crest,
+.moon_glass_portal:focus-visible .portal_arch_crest {
+  color: var(--rune-silver);
+}
+
+.moon_glass_portal:hover .portal_cta,
+.moon_glass_portal:focus-visible .portal_cta {
+  color: var(--rune-silver);
+  border-bottom-color: var(--rune-silver);
+}
+
+/* Realm-Accent Moon-Glass Luminance Tokens (Calm Ambient Glow Only) */
+.portal_audio {
+  --portal-glow-primary: rgba(91, 62, 122, 0.34);
+  --portal-glow-accent: rgba(205, 127, 50, 0.24);
+  --portal-inner-wash: rgba(205, 127, 50, 0.14);
+  --portal-ornament: rgba(205, 127, 50, 0.72);
+}
+
+.portal_synapse {
+  --portal-glow-primary: rgba(91, 62, 122, 0.44);
+  --portal-glow-accent: rgba(167, 139, 199, 0.24);
+  --portal-inner-wash: rgba(91, 62, 122, 0.2);
+  --portal-ornament: var(--astral-violet-bright);
+}
+
+.portal_mykora {
+  --portal-glow-primary: rgba(91, 62, 122, 0.32);
+  --portal-glow-accent: rgba(62, 107, 92, 0.3);
+  --portal-inner-wash: rgba(62, 107, 92, 0.17);
+  --portal-ornament: var(--mykora-verdigris-bright);
+}
+
+.portal_rail {
+  --portal-glow-primary: rgba(91, 62, 122, 0.36);
+  --portal-glow-accent: rgba(224, 225, 221, 0.18);
+  --portal-inner-wash: rgba(142, 125, 190, 0.15);
+  --portal-ornament: rgba(224, 225, 221, 0.72);
+}
+
+.portal_blood_moon {
+  --portal-glow-primary: rgba(91, 62, 122, 0.28);
+  --portal-glow-accent: rgba(139, 30, 36, 0.34);
+  --portal-inner-wash: rgba(139, 30, 36, 0.16);
+  --portal-ornament: var(--blood-moon-copper);
+}
+
+.portal_sanctuary {
+  --portal-glow-primary: rgba(91, 62, 122, 0.36);
+  --portal-glow-accent: rgba(201, 179, 140, 0.22);
+  --portal-inner-wash: rgba(201, 179, 140, 0.12);
+  --portal-ornament: var(--parchment-warm);
 }
 
 .panel_head_row {
@@ -926,16 +1165,23 @@ a:hover {
   color: var(--acoustic-bronze);
 }
 
-.frame_synapse .panel_notes li::before {
+.frame_synapse .panel_notes li::before,
+.portal_synapse .panel_notes li::before {
   color: var(--astral-violet-bright);
 }
 
-.frame_mykora .panel_notes li::before {
+.frame_mykora .panel_notes li::before,
+.portal_mykora .panel_notes li::before {
   color: var(--mykora-verdigris-bright);
 }
 
-.frame_blood_moon .panel_notes li::before {
+.frame_blood_moon .panel_notes li::before,
+.portal_blood_moon .panel_notes li::before {
   color: var(--blood-moon-copper);
+}
+
+.portal_sanctuary .panel_notes li::before {
+  color: var(--parchment-warm);
 }
 
 .panel_footer_links {
@@ -953,6 +1199,7 @@ a:hover {
   color: var(--acoustic-bronze);
   border-bottom: 1px solid var(--acoustic-bronze-soft);
   padding-bottom: 0.2rem;
+  transition: color var(--transition-calm), border-color var(--transition-calm);
 }
 
 .text_link_arrow:hover {
@@ -970,7 +1217,7 @@ a:hover {
    ========================================================================== */
 .dispatch_callout {
   display: grid;
-  grid-template-columns: 1.4fr 0.6fr;
+  grid-template-columns: 1.35fr 0.65fr;
   gap: 2rem;
   align-items: center;
 }
@@ -980,6 +1227,11 @@ a:hover {
   flex-direction: column;
   gap: 0.9rem;
   align-items: flex-start;
+}
+
+.dispatch_callout_actions .btn_sanctuary {
+  white-space: nowrap;
+  text-align: center;
 }
 
 /* ==========================================================================
@@ -1322,15 +1574,28 @@ a:hover {
     font-size: 1.15rem;
   }
 
+  .banner_inner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.1rem 1.25rem;
+    gap: 0.75rem;
+  }
+
+  .nav_bar_inner {
+    padding: 0.7rem 1rem;
+    justify-content: flex-start;
+  }
+
   .header_inner {
     flex-direction: column;
     align-items: flex-start;
     padding: 1rem 1.25rem;
   }
 
-  .brand_logo_img {
-    width: 50px;
-    height: 50px;
+  .brand_logo_img,
+  .banner_logo_img {
+    width: 52px;
+    height: 52px;
   }
 
   .footer_logo_img {
@@ -1339,11 +1604,13 @@ a:hover {
   }
 
   .site_nav {
-    gap: 0.45rem 1.1rem;
+    justify-content: flex-start;
+    gap: 0.4rem 1.05rem;
   }
 
-  .hero_section {
-    padding: 3.75rem 0 3.5rem;
+  .hero_section,
+  .negative_intro_section {
+    padding: 3rem 0 3.25rem;
   }
 
   .section_block {
@@ -1356,12 +1623,18 @@ a:hover {
     padding: 2rem 1.4rem;
   }
 
+  .moon_glass_portal {
+    padding: 2.65rem 1.4rem 1.85rem;
+  }
+
   .frame_negative {
     padding-top: 2.9rem;
   }
 
-  .btn_sanctuary {
+  .btn_sanctuary,
+  .dispatch_callout_actions .btn_sanctuary {
     width: 100%;
+    white-space: normal;
   }
 }
 
@@ -1374,5 +1647,6 @@ a:hover {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

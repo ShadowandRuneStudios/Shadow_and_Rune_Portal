@@ -282,7 +282,81 @@
     });
   }
 
+  /**
+   * Sticky navigation scroll-clearance synchronization:
+   * Measures the exact live height of the sticky navigation bar (or shared
+   * sticky header on subpages) and writes --sticky-header-height so CSS
+   * scroll-padding-top on html and scroll-margin-top on section[id] elements
+   * always preserve (header height + 28px breathing room) with zero overlap.
+   * Deliberately avoids custom window.scrollTo offsets so native anchor
+   * scrolling and prefers-reduced-motion: reduce remain intact.
+   */
+  function syncStickyHeaderClearance() {
+    const stickyEl = document.querySelector('.site_nav_bar, .site_header');
+    if (!stickyEl) {
+      return;
+    }
+
+    function applyHeight() {
+      const measuredHeight = Math.ceil(stickyEl.getBoundingClientRect().height);
+      if (measuredHeight > 0) {
+        document.documentElement.style.setProperty(
+          '--sticky-header-height',
+          measuredHeight + 'px'
+        );
+      }
+    }
+
+    applyHeight();
+    window.addEventListener('resize', applyHeight, { passive: true });
+    window.addEventListener('orientationchange', applyHeight, { passive: true });
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(applyHeight).catch(function () {
+        // Ignore font-loading promise failures; initial measurement already applied.
+      });
+    }
+
+    if (typeof window.ResizeObserver === 'function') {
+      const observer = new window.ResizeObserver(applyHeight);
+      observer.observe(stickyEl);
+    }
+  }
+
+  function initActiveNavState() {
+    const navLinks = document.querySelectorAll('.site_nav_bar .nav_link[href^="#"]');
+    if (!navLinks.length) {
+      return;
+    }
+
+    function markActive(targetHash) {
+      if (!targetHash) {
+        return;
+      }
+      navLinks.forEach(function (link) {
+        const isMatch = link.getAttribute('href') === targetHash;
+        link.classList.toggle('is_active', isMatch);
+      });
+    }
+
+    navLinks.forEach(function (link) {
+      link.addEventListener('click', function () {
+        markActive(link.getAttribute('href'));
+      });
+    });
+
+    window.addEventListener('hashchange', function () {
+      markActive(window.location.hash);
+    });
+
+    if (window.location.hash) {
+      markActive(window.location.hash);
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    syncStickyHeaderClearance();
+    initActiveNavState();
     initBrandAssets();
     const forms = document.querySelectorAll('form[data-hearth-form]');
     forms.forEach(bindHearthForm);
