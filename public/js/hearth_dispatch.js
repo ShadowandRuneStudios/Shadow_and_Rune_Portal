@@ -242,7 +242,48 @@
     });
   }
 
+  /**
+   * Safe brand asset reveal:
+   * Brand lockups, base monograms, and swappable crown overlays stay hidden
+   * until confirmed loaded (zero broken-image icons when files are not yet
+   * dropped into /assets/brand/ or /assets/brand/crowns/).
+   */
+  function revealLoadedAsset(imgEl) {
+    if (!imgEl || imgEl.naturalWidth <= 0) {
+      return;
+    }
+    imgEl.classList.add('is_loaded');
+
+    const role = imgEl.getAttribute('data-brand-asset');
+    const lockupSlot = imgEl.closest('.brand_lockup_slot');
+    if (role === 'lockup' && lockupSlot) {
+      lockupSlot.classList.add('has_loaded_asset');
+    }
+
+    const monogramStack = imgEl.closest('.monogram_crown_stack');
+    if (role === 'base' && monogramStack) {
+      monogramStack.classList.add('has_loaded_base');
+    }
+  }
+
+  function initBrandAssets() {
+    const assetImages = document.querySelectorAll('img[data-brand-asset]');
+    assetImages.forEach(function (imgEl) {
+      if (imgEl.complete) {
+        revealLoadedAsset(imgEl);
+      } else {
+        imgEl.addEventListener('load', function () {
+          revealLoadedAsset(imgEl);
+        });
+        imgEl.addEventListener('error', function () {
+          imgEl.classList.remove('is_loaded');
+        });
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    initBrandAssets();
     const forms = document.querySelectorAll('form[data-hearth-form]');
     forms.forEach(bindHearthForm);
   });
