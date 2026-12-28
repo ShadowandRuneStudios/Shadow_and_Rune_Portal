@@ -333,15 +333,24 @@
       if (!targetHash) {
         return;
       }
+      const hasMatchingLink = Array.from(navLinks).some(function (link) {
+        return link.getAttribute('href') === targetHash;
+      });
+      if (!hasMatchingLink) {
+        return;
+      }
       navLinks.forEach(function (link) {
         const isMatch = link.getAttribute('href') === targetHash;
         link.classList.toggle('is_active', isMatch);
       });
     }
 
-    navLinks.forEach(function (link) {
-      link.addEventListener('click', function () {
-        markActive(link.getAttribute('href'));
+    const inPageTriggers = document.querySelectorAll(
+      '.site_nav_bar .nav_link[href^="#"], .moon-glass-portal[href^="#"]'
+    );
+    inPageTriggers.forEach(function (trigger) {
+      trigger.addEventListener('click', function () {
+        markActive(trigger.getAttribute('href'));
       });
     });
 
