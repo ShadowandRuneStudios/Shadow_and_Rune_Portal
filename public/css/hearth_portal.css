@@ -151,6 +151,30 @@ a:hover {
   gap: 0.9rem;
 }
 
+.brand_logo_img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  mix-blend-mode: lighten;
+  flex-shrink: 0;
+}
+
+.footer_logo_img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  mix-blend-mode: lighten;
+}
+
+.gate_logo_img {
+  width: var(--base-size);
+  height: var(--base-size);
+  object-fit: contain;
+  mix-blend-mode: lighten;
+  border: none;
+  background: transparent;
+}
+
 .brand_lockup_img {
   height: 46px;
   width: auto;
@@ -195,15 +219,16 @@ a:hover {
 }
 
 .monogram_crown_stack.stack_lg {
-  --base-size: 68px;
-  --crown-width: 50px;
-  --crown-overlap: 9px;
+  --base-size: 104px;
+  --crown-width: 68px;
+  --crown-overlap: 10px;
 }
 
 .monogram_base_img {
   width: var(--base-size);
   height: var(--base-size);
   object-fit: contain;
+  mix-blend-mode: lighten;
   position: relative;
   z-index: 1;
 }
@@ -217,6 +242,7 @@ a:hover {
   max-width: none;
   height: auto;
   object-fit: contain;
+  mix-blend-mode: lighten;
   z-index: 2;
   pointer-events: none;
 }
@@ -254,6 +280,15 @@ a:hover {
 .monogram_crown_stack.stack_blood_moon .monogram_fallback_box {
   border-color: var(--blood-moon-crimson);
   color: var(--blood-moon-copper);
+}
+
+.monogram_crown_stack .gate_logo_img {
+  width: var(--base-size);
+  height: var(--base-size);
+  object-fit: contain;
+  mix-blend-mode: lighten;
+  border: none;
+  background: transparent;
 }
 
 /* ==========================================================================
@@ -1291,6 +1326,16 @@ a:hover {
     flex-direction: column;
     align-items: flex-start;
     padding: 1rem 1.25rem;
+  }
+
+  .brand_logo_img {
+    width: 50px;
+    height: 50px;
+  }
+
+  .footer_logo_img {
+    width: 82px;
+    height: 82px;
   }
 
   .site_nav {
