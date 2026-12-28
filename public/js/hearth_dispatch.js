@@ -323,13 +323,47 @@
     }
   }
 
+  function normalizePath(rawPath) {
+    if (!rawPath) {
+      return '/';
+    }
+    const stripped = rawPath.replace(/index\.html$/i, '');
+    return stripped.endsWith('/') ? stripped : stripped + '/';
+  }
+
   function initActiveNavState() {
-    const navLinks = document.querySelectorAll('.site_nav_bar .nav_link[href^="#"]');
+    const navLinks = document.querySelectorAll('.site_nav_bar .nav_link, .site_header .nav_link');
     if (!navLinks.length) {
       return;
     }
 
-    function markActive(targetHash) {
+    const currentPath = normalizePath(window.location.pathname);
+
+    function markActiveByPath() {
+      let matched = false;
+      navLinks.forEach(function (link) {
+        const href = link.getAttribute('href') || '';
+        if (href.startsWith('mailto:') || href.startsWith('#')) {
+          return;
+        }
+        try {
+          const linkUrl = new URL(href, window.location.origin);
+          if (linkUrl.origin !== window.location.origin) {
+            return;
+          }
+          const isMatch = normalizePath(linkUrl.pathname) === currentPath && !linkUrl.hash;
+          if (isMatch) {
+            matched = true;
+          }
+          link.classList.toggle('is_active', isMatch);
+        } catch (_err) {
+          // Ignore malformed hrefs
+        }
+      });
+      return matched;
+    }
+
+    function markActiveByHash(targetHash) {
       if (!targetHash) {
         return;
       }
@@ -346,20 +380,22 @@
     }
 
     const inPageTriggers = document.querySelectorAll(
-      '.site_nav_bar .nav_link[href^="#"], .moon-glass-portal[href^="#"]'
+      '.site_nav_bar .nav_link[href^="#"], .site_header .nav_link[href^="#"], .moon-glass-portal[href^="#"]'
     );
     inPageTriggers.forEach(function (trigger) {
       trigger.addEventListener('click', function () {
-        markActive(trigger.getAttribute('href'));
+        markActiveByHash(trigger.getAttribute('href'));
       });
     });
 
     window.addEventListener('hashchange', function () {
-      markActive(window.location.hash);
+      markActiveByHash(window.location.hash);
     });
 
     if (window.location.hash) {
-      markActive(window.location.hash);
+      markActiveByHash(window.location.hash);
+    } else if (currentPath !== '/') {
+      markActiveByPath();
     }
   }
 
