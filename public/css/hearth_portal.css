@@ -164,28 +164,35 @@ a:hover {
 }
 
 .brand_logo_img {
-  width: 42px;
-  height: 42px;
+  width: 52px;
+  height: auto;
+  max-height: 40px;
   object-fit: contain;
-  mix-blend-mode: lighten;
   flex-shrink: 0;
 }
 
 .footer_logo_img {
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: auto;
+  max-height: 36px;
   object-fit: contain;
-  mix-blend-mode: lighten;
   flex-shrink: 0;
 }
 
 .gate_logo_img {
   width: var(--base-size);
-  height: var(--base-size);
+  height: auto;
   object-fit: contain;
-  mix-blend-mode: lighten;
   border: none;
   background: transparent;
+}
+
+.realm_full_seal {
+  width: 102px;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.7));
 }
 
 .brand_lockup_img {
@@ -204,44 +211,71 @@ a:hover {
   gap: 0.9rem;
 }
 
-/* Swappable Crown + Star-Iron Base Monogram Stack */
+/* Swappable Crown + Star-Iron Base Monogram Stack (Transparent PNGs) */
 .monogram_crown_stack {
-  --base-size: 46px;
-  --crown-width: 34px;
-  --crown-overlap: 6px;
+  --base-size: 86px;
+  --crown-width: 78px;
+  --crown-overlap: 10px;
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: var(--base-size);
-  height: var(--base-size);
-  margin-top: calc(var(--crown-width) * 0.48);
+  height: auto;
+  margin-top: 34px;
   flex-shrink: 0;
 }
 
 .monogram_crown_stack.stack_sm {
-  --base-size: 40px;
-  --crown-width: 28px;
-  --crown-overlap: 5px;
+  --base-size: 86px;
+  --crown-width: 82px;
+  --crown-overlap: 10px;
+  margin-top: 34px;
 }
 
 .monogram_crown_stack.stack_md {
-  --base-size: 54px;
-  --crown-width: 40px;
-  --crown-overlap: 7px;
+  --base-size: 108px;
+  --crown-width: 96px;
+  --crown-overlap: 12px;
+  margin-top: 40px;
 }
 
 .monogram_crown_stack.stack_lg {
-  --base-size: 104px;
-  --crown-width: 68px;
-  --crown-overlap: 10px;
+  --base-size: 152px;
+  --crown-width: 60px;
+  --crown-overlap: -4px;
+  margin-top: 30px;
+}
+
+.monogram_crown_stack.stack_synapse {
+  --base-size: 92px;
+  --crown-width: 102px;
+  --crown-overlap: 22px;
+  margin-top: 42px;
+}
+
+.monogram_crown_stack.stack_mykora {
+  --base-size: 92px;
+  --crown-width: 90px;
+  --crown-overlap: 16px;
+  margin-top: 44px;
+}
+
+.monogram_crown_stack.stack_blood_moon {
+  --base-size: 92px;
+  --crown-width: 80px;
+  --crown-overlap: 8px;
+  margin-top: 36px;
+}
+
+.monogram_crown_stack.stack_base_only {
+  margin-top: 0;
 }
 
 .monogram_base_img {
   width: var(--base-size);
-  height: var(--base-size);
+  height: auto;
   object-fit: contain;
-  mix-blend-mode: lighten;
   position: relative;
   z-index: 1;
 }
@@ -255,7 +289,6 @@ a:hover {
   max-width: none;
   height: auto;
   object-fit: contain;
-  mix-blend-mode: lighten;
   z-index: 2;
   pointer-events: none;
 }
@@ -269,12 +302,13 @@ a:hover {
   align-items: center;
   justify-content: center;
   width: var(--base-size);
-  height: var(--base-size);
+  height: calc(var(--base-size) * 0.56);
   border: 1px solid var(--acoustic-bronze);
   background: var(--noir-deep);
-  font-family: var(--font-display);
-  font-size: calc(var(--base-size) * 0.24);
-  letter-spacing: 0.06em;
+  font-family: var(--font-heading);
+  font-size: calc(var(--base-size) * 0.22);
+  font-weight: 600;
+  letter-spacing: 0.08em;
   color: var(--rune-silver);
 }
 
@@ -297,9 +331,8 @@ a:hover {
 
 .monogram_crown_stack .gate_logo_img {
   width: var(--base-size);
-  height: var(--base-size);
+  height: auto;
   object-fit: contain;
-  mix-blend-mode: lighten;
   border: none;
   background: transparent;
 }
